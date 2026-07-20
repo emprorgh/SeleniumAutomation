@@ -13,19 +13,21 @@ namespace SeleniumAutomation.Pages
         }
 
         #region constants
-        public const string RecoveryPracticePhone = "RecoveryPracticePhone";
-        public const string RecoveryPracticeEmail = "RecoveryPracticeEmail";
+        public const string ButtonRecoveryPracticePhone = "RecoveryPracticePhone";
+        public const string ButtonRecoveryPracticeEmail = "RecoveryPracticeEmail";
         #endregion
 
         #region Locators
         private readonly By HeaderBy = By.CssSelector("h1");
         private readonly By LogInLinkBy = By.LinkText("Log In");
-        private readonly By ForgotPracticeCodeLinkBy = By.LinkText("Forgot Practice Code?");
+        private readonly By ForgotPracticeCodeLinkBy = By.LinkText("Forgot practice code?");
         private readonly By RecoverPracticeCodeEmailBy = By.XPath("//input[contains(@id, 'TextBoxEmail')]");
         private readonly By RecoverPracticeCodePhoneBy = By.XPath("//input[contains(@id, 'TextBoxPhoneNumber')]");
         private readonly string RecoverPracticeCodePracticePhoneXpath = "//input[contains(@id, 'TextBoxPhoneNumber')]";
 
-        private readonly By RecoverPracticeCodeEmailContinueBtn = By.XPath("//input[contains(@id, 'ButtonSubmitEmail')]");
+        private readonly By RecoverPracticeCodePhoneContinueBtnBy = By.XPath("//input[contains(@id, 'ButtonSubmitPhone')]");
+        private readonly By RecoverPracticeCodeEmailContinueBtnBy = By.XPath("//input[contains(@id, 'ButtonSubmitEmail')]");
+
 
         #endregion
 
@@ -35,8 +37,8 @@ namespace SeleniumAutomation.Pages
         {
             Dictionary<string, By> buttonDictBy = new Dictionary<string, By>()
             {
-                [RecoveryPracticePhone] = RecoverPracticeCodePhoneBy,
-                [RecoveryPracticeEmail] = RecoverPracticeCodeEmailBy
+                [ButtonRecoveryPracticePhone] = RecoverPracticeCodePhoneContinueBtnBy,
+                [ButtonRecoveryPracticeEmail] = RecoverPracticeCodeEmailContinueBtnBy
             };
 
             if (!buttonDictBy.TryGetValue(buttonName, out By? buttonBy))
